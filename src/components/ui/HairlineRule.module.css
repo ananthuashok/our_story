@@ -1,0 +1,28 @@
+.solid {
+  border: 0;
+  height: 1px;
+  width: 100%;
+  background-color: var(--color-rule);
+  margin: 0;
+}
+
+.ornament {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  width: 100%;
+}
+
+.line {
+  flex: 1;
+  height: 1px;
+  background-color: var(--color-rule);
+}
+
+.dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: var(--color-crimson);
+  opacity: 0.75;
+}

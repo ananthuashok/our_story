@@ -1,0 +1,151 @@
+/* Editorial Motion System — expressive scroll reveals noticeable on desktop & mobile */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes unsealPaper {
+  from {
+    opacity: 0;
+    transform: translateY(28px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.page-enter {
+  animation: pageEnter var(--duration-slow) var(--ease-editorial) both;
+}
+
+/* Expressive whole-block scroll reveal (clearly visible even on compact mobile screens) */
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 32px, 0) scale(0.97);
+  transition:
+    opacity 780ms var(--ease-editorial),
+    transform 860ms var(--ease-editorial);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Directional side reveals for alternating blocks */
+.reveal-left {
+  opacity: 0;
+  transform: translate3d(-34px, 18px, 0) scale(0.97);
+  transition:
+    opacity 820ms var(--ease-editorial),
+    transform 920ms var(--ease-editorial);
+}
+
+.reveal-right {
+  opacity: 0;
+  transform: translate3d(34px, 18px, 0) scale(0.97);
+  transition:
+    opacity 820ms var(--ease-editorial),
+    transform 920ms var(--ease-editorial);
+}
+
+.reveal-left.is-visible,
+.reveal-right.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Staggered reveal for section children (headings, prose, frames) */
+.reveal-group > * {
+  opacity: 0;
+  transform: translate3d(0, 30px, 0) scale(0.975);
+  transition:
+    opacity 760ms var(--ease-editorial),
+    transform 880ms var(--ease-editorial);
+}
+
+.reveal-group.is-visible > * {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.reveal-group.is-visible > *:nth-child(1) {
+  transition-delay: 40ms;
+}
+
+.reveal-group.is-visible > *:nth-child(2) {
+  transition-delay: 140ms;
+}
+
+.reveal-group.is-visible > *:nth-child(3) {
+  transition-delay: 240ms;
+}
+
+.reveal-group.is-visible > *:nth-child(4) {
+  transition-delay: 340ms;
+}
+
+.reveal-group.is-visible > *:nth-child(5) {
+  transition-delay: 420ms;
+}
+
+/* Staggered grid cards with subtle alternating tilt settle */
+.reveal-items > * {
+  opacity: 0;
+  transform: translate3d(0, 34px, 0) scale(0.94);
+  transition:
+    opacity 700ms var(--ease-editorial),
+    transform 840ms var(--ease-editorial);
+}
+
+.reveal-items.is-visible > * {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.reveal-items.is-visible > *:nth-child(1) { transition-delay: 60ms; }
+.reveal-items.is-visible > *:nth-child(2) { transition-delay: 140ms; }
+.reveal-items.is-visible > *:nth-child(3) { transition-delay: 220ms; }
+.reveal-items.is-visible > *:nth-child(4) { transition-delay: 300ms; }
+.reveal-items.is-visible > *:nth-child(5) { transition-delay: 380ms; }
+.reveal-items.is-visible > *:nth-child(6) { transition-delay: 460ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .page-enter,
+  .reveal,
+  .reveal.is-visible,
+  .reveal-left,
+  .reveal-left.is-visible,
+  .reveal-right,
+  .reveal-right.is-visible,
+  .reveal-group > *,
+  .reveal-group.is-visible > *,
+  .reveal-items > *,
+  .reveal-items.is-visible > * {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

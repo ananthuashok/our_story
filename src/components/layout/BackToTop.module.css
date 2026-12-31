@@ -1,0 +1,43 @@
+.button {
+  position: fixed;
+  right: clamp(1rem, 3vw, 2rem);
+  bottom: clamp(1rem, 3vw, 2rem);
+  z-index: var(--z-backtop);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.65rem 0.9rem;
+  background-color: var(--color-paper);
+  color: var(--color-crimson);
+  border: 1px solid var(--color-rule-strong);
+  border-radius: 999px;
+  box-shadow: var(--shadow-photo);
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  animation: fadeIn var(--duration-base) var(--ease-editorial);
+  transition:
+    background-color var(--duration-fast) var(--ease-editorial),
+    color var(--duration-fast) var(--ease-editorial),
+    border-color var(--duration-fast) var(--ease-editorial),
+    transform var(--duration-fast) var(--ease-editorial);
+}
+
+.button:hover {
+  background-color: var(--color-crimson);
+  color: var(--color-paper);
+  border-color: var(--color-crimson);
+  transform: translateY(-2px);
+}
+
+.label {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .label {
+    display: inline;
+  }
+}

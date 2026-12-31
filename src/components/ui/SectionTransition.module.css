@@ -1,0 +1,143 @@
+@keyframes seamSweep {
+  0% {
+    transform: translateX(-110%);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.85;
+  }
+  75% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateX(110%);
+    opacity: 0;
+  }
+}
+
+.seam {
+  position: relative;
+  width: 100%;
+  height: clamp(54px, 9vw, 96px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: clip;
+}
+
+/* Smooth color-coded bridges between adjacent sections */
+.blushToCream {
+  background: linear-gradient(180deg, var(--color-canvas) 0%, #f7e6ea 50%, var(--color-cream) 100%);
+}
+
+.creamToBlush {
+  background: linear-gradient(180deg, var(--color-cream) 0%, #f2dde2 50%, var(--color-canvas) 100%);
+}
+
+.blushToCinema {
+  background: linear-gradient(180deg, var(--color-canvas) 0%, #a63d51 54%, var(--color-cinema) 100%);
+}
+
+.cinemaToCream {
+  background: linear-gradient(180deg, var(--color-cinema) 0%, #8f2d40 44%, var(--color-cream) 100%);
+}
+
+.creamToBlushSoft {
+  background: linear-gradient(180deg, var(--color-cream) 0%, #f3dfe4 50%, var(--color-canvas) 100%);
+}
+
+/* Sweeping light ribbon across the transition seam */
+.glow {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 253, 249, 0.36) 45%,
+    rgba(158, 49, 68, 0.28) 55%,
+    transparent 100%
+  );
+  animation: seamSweep 7.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.blushToCinema .glow,
+.cinemaToCream .glow {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(244, 229, 232, 0.26) 50%,
+    transparent 100%
+  );
+}
+
+/* Center-expanding hairline that draws itself as you scroll into view */
+.line {
+  position: relative;
+  z-index: 1;
+  width: min(76%, 560px);
+  height: 1.5px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--color-crimson) 22%,
+    var(--color-crimson-soft) 50%,
+    var(--color-crimson) 78%,
+    transparent 100%
+  );
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 950ms var(--ease-editorial);
+}
+
+.blushToCinema .line,
+.cinemaToCream .line {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 253, 249, 0.72) 50%,
+    transparent 100%
+  );
+}
+
+.diamond {
+  position: absolute;
+  z-index: 2;
+  width: 9px;
+  height: 9px;
+  background-color: var(--color-crimson);
+  border: 1.5px solid var(--color-paper);
+  transform: rotate(45deg) scale(0);
+  transition: transform 650ms var(--ease-editorial) 240ms;
+}
+
+.blushToCinema .diamond,
+.cinemaToCream .diamond {
+  background-color: var(--color-paper);
+  border-color: var(--color-crimson);
+}
+
+.active .line {
+  transform: scaleX(1);
+}
+
+.active .diamond {
+  transform: rotate(45deg) scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glow {
+    animation: none !important;
+    opacity: 0;
+  }
+
+  .line,
+  .diamond {
+    transition: none !important;
+    transform: scaleX(1);
+  }
+
+  .diamond {
+    transform: rotate(45deg) scale(1);
+  }
+}

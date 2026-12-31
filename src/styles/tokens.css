@@ -1,0 +1,74 @@
+/* Design System Tokens — Soft Pink, Deep Crimson, and Warm Cream Archive */
+
+:root {
+  /* Palette */
+  --color-canvas: #faf3f4;          /* Soft blush pink base */
+  --color-cream: #fbf6f0;           /* Warm archival cream */
+  --color-surface: #f4e5e8;         /* Tinted rose-blush band */
+  --color-paper: #fffdf9;           /* Warm cream stationery sheet */
+  --color-crimson: #7a1022;         /* Deep crimson accent */
+  --color-crimson-deep: #540a16;    /* Oxblood emphasis */
+  --color-crimson-soft: #9e3144;    /* Muted wine secondary */
+  --color-cinema: #290e14;          /* Intimate deep burgundy screening room */
+  --color-cinema-surface: #36151c;  /* Elevated cinema card */
+  --color-ink: #2b1a1d;             /* Primary body text */
+  --color-ink-muted: #68494f;       /* Secondary captions & descriptions */
+  --color-ink-faint: #927379;       /* Date stamps & subtle codes */
+  --color-rule: #dec0c5;            /* Rose hairline divider */
+  --color-rule-strong: #c89ca4;     /* Stronger editorial rule */
+  --color-overlay: rgba(29, 10, 14, 0.94);
+
+  /* Typography — Elegant Serif Headings, Clean Sans-Serif Body */
+  --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-letter: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-script: 'Caveat', 'Cormorant Garamond', cursive;
+
+  /* Fluid Type Scale */
+  --text-xs: 0.72rem;
+  --text-sm: 0.86rem;
+  --text-base: clamp(0.96rem, 0.93rem + 0.14vw, 1.04rem);
+  --text-lg: clamp(1.08rem, 1.02rem + 0.25vw, 1.24rem);
+  --text-xl: clamp(1.38rem, 1.22rem + 0.65vw, 1.85rem);
+  --text-2xl: clamp(2rem, 1.62rem + 1.8vw, 3.15rem);
+  --text-3xl: clamp(2.85rem, 2.05rem + 3.6vw, 5.2rem);
+
+  /* Spacing */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+  --space-9: 6.5rem;
+  --space-10: 8.5rem;
+
+  /* Layout */
+  --container-max: 1180px;
+  --container-narrow: 840px;
+  --measure-reading: 62ch;
+  --header-height: 74px;
+  --gutter: clamp(1.2rem, 4vw, 3rem);
+
+  /* Borders & Tactile Shadows */
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --shadow-paper: 0 22px 48px -30px rgba(84, 10, 22, 0.26), 0 1px 3px rgba(43, 26, 29, 0.06);
+  --shadow-photo: 0 14px 30px -22px rgba(43, 26, 29, 0.34);
+
+  /* Motion */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 200ms;
+  --duration-base: 380ms;
+  --duration-slow: 680ms;
+
+  /* Stacking */
+  --z-backtop: 35;
+  --z-header: 50;
+  --z-drawer: 80;
+  --z-grain: 90;
+  --z-modal: 100;
+}

@@ -1,0 +1,664 @@
+.app {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Local GPU-composited keyframes — clearly noticeable on both desktop and mobile */
+@keyframes silkDriftA {
+  0%,
+  100% {
+    transform: translate3d(-11%, -7%, 0) scale(1.02) rotate(-2deg);
+    opacity: 0.8;
+  }
+  50% {
+    transform: translate3d(11%, 7%, 0) scale(1.14) rotate(2deg);
+    opacity: 1;
+  }
+}
+
+@keyframes silkDriftB {
+  0%,
+  100% {
+    transform: translate3d(12%, -8%, 0) scale(1.1) rotate(2deg);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translate3d(-12%, 8%, 0) scale(1) rotate(-2deg);
+    opacity: 1;
+  }
+}
+
+@keyframes ribbonSweep {
+  0% {
+    transform: translate3d(-24%, -18%, 0) rotate(-14deg);
+    opacity: 0.4;
+  }
+  50% {
+    transform: translate3d(24%, 18%, 0) rotate(-14deg);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate3d(-24%, -18%, 0) rotate(-14deg);
+    opacity: 0.4;
+  }
+}
+
+@keyframes cinemaPulse {
+  0%,
+  100% {
+    transform: translate3d(-9%, -5%, 0) scale(1);
+    opacity: 0.7;
+  }
+  50% {
+    transform: translate3d(9%, 6%, 0) scale(1.16);
+    opacity: 1;
+  }
+}
+
+.animatedBand {
+  position: relative;
+  overflow: clip;
+  isolation: isolate;
+  --scroll-p: 0;
+}
+
+.bandContent {
+  position: relative;
+  z-index: 2;
+}
+
+/* Primary looping ambient silk wash */
+.animatedBand::before {
+  content: '';
+  position: absolute;
+  inset: -18%;
+  z-index: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+/* Secondary diagonal sweeping sheen following each section's palette */
+.animatedBand::after {
+  content: '';
+  position: absolute;
+  inset: -25% -15%;
+  z-index: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+/* Scroll-linked parallax orb — reacts instantly to finger swipes on mobile */
+.parallaxOrb {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  will-change: transform;
+  transform: translate3d(
+    calc(var(--scroll-p, 0) * 28px),
+    calc(var(--scroll-p, 0) * -72px),
+    0
+  );
+  transition: transform 60ms linear;
+}
+
+.opening,
+.storySection,
+.memoriesSection,
+.videosSection,
+.tetoSection,
+.letterSection {
+  scroll-margin-top: var(--header-height);
+}
+
+.sectionInner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-7);
+}
+
+/* 1. OPENING — Soft pink, luminous cream & crimson aura */
+.opening {
+  padding-block: clamp(2rem, 5vw, 3.75rem) clamp(3.5rem, 6vw, 5.25rem);
+  background-color: var(--color-canvas);
+}
+
+.opening::before {
+  background:
+    radial-gradient(circle at 18% 28%, rgba(214, 128, 146, 0.42), transparent 52%),
+    radial-gradient(circle at 86% 76%, rgba(122, 16, 34, 0.22), transparent 54%),
+    radial-gradient(circle at 60% 14%, rgba(255, 253, 249, 0.9), transparent 48%);
+  animation: silkDriftA 11s ease-in-out infinite;
+}
+
+.opening::after {
+  background: linear-gradient(
+    115deg,
+    transparent 30%,
+    rgba(255, 253, 249, 0.46) 48%,
+    rgba(198, 100, 122, 0.16) 56%,
+    transparent 74%
+  );
+  animation: ribbonSweep 13s ease-in-out infinite;
+}
+
+.opening .parallaxOrb {
+  background:
+    radial-gradient(ellipse 56% 38% at 78% 24%, rgba(122, 16, 34, 0.12), transparent 64%),
+    radial-gradient(ellipse 54% 40% at 22% 84%, rgba(235, 178, 190, 0.42), transparent 62%);
+}
+
+.coverFrame {
+  border: 1px solid var(--color-rule-strong);
+  background-color: rgba(251, 246, 240, 0.92);
+  padding: clamp(0.6rem, 2vw, 1rem);
+  box-shadow: var(--shadow-paper);
+}
+
+.coverInner {
+  border: 1px solid var(--color-rule);
+  padding: clamp(1.75rem, 5vw, 4rem);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-7);
+  align-items: center;
+}
+
+.coverCopy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.heroTitle {
+  font-family: var(--font-display);
+  font-size: var(--text-3xl);
+  line-height: 1.03;
+  letter-spacing: -0.02em;
+  color: var(--color-ink);
+}
+
+.heroSubtitle {
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: 1.7;
+  color: var(--color-ink-muted);
+  max-width: 44ch;
+}
+
+.heroActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+  margin-top: var(--space-1);
+}
+
+.coverVisual {
+  width: 100%;
+  max-width: 390px;
+  justify-self: center;
+}
+
+.dedicationLine {
+  text-align: center;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.15rem;
+  color: var(--color-ink-muted);
+  padding: var(--space-4) var(--space-3) var(--space-2);
+}
+
+/* 2. OUR STORY — Warm Cream parchment with moving rose-crimson silk */
+.storySection {
+  padding-block: var(--space-9);
+  background-color: var(--color-cream);
+}
+
+.storySection::before {
+  background:
+    radial-gradient(circle at 82% 20%, rgba(226, 152, 168, 0.36), transparent 54%),
+    radial-gradient(circle at 14% 62%, rgba(122, 16, 34, 0.14), transparent 50%),
+    radial-gradient(circle at 72% 88%, rgba(239, 198, 206, 0.55), transparent 54%);
+  animation: silkDriftB 13s ease-in-out infinite;
+}
+
+.storySection::after {
+  background: linear-gradient(
+    125deg,
+    transparent 26%,
+    rgba(244, 212, 219, 0.38) 50%,
+    rgba(122, 16, 34, 0.08) 58%,
+    transparent 76%
+  );
+  animation: ribbonSweep 16s ease-in-out infinite;
+}
+
+.storySection .parallaxOrb {
+  background:
+    radial-gradient(ellipse 62% 36% at 20% 24%, rgba(228, 164, 178, 0.3), transparent 62%),
+    radial-gradient(ellipse 52% 36% at 86% 78%, rgba(122, 16, 34, 0.11), transparent 64%);
+}
+
+.storyLayout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6);
+  align-items: start;
+}
+
+.storyHeading {
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  color: var(--color-ink);
+  line-height: 1.08;
+}
+
+.timeline {
+  display: flex;
+  flex-direction: column;
+}
+
+.storyDivider {
+  margin-block: var(--space-8);
+}
+
+.textBlocks {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-8);
+}
+
+.textBlock {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  max-width: 58ch;
+  padding: var(--space-5);
+  background-color: rgba(255, 253, 249, 0.72);
+  border: 1px solid rgba(222, 192, 197, 0.75);
+  box-shadow: var(--shadow-photo);
+}
+
+.alignRight {
+  justify-self: end;
+}
+
+.alignLeft {
+  justify-self: start;
+}
+
+.textBlockTitle {
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  color: var(--color-crimson-deep);
+  line-height: 1.12;
+}
+
+.textBlockBody {
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: 1.82;
+  color: var(--color-ink);
+}
+
+/* 3. OUR MEMORIES — Soft Pink Contact Sheet with dynamic ivory & wine shimmer */
+.memoriesSection {
+  padding-block: var(--space-9);
+  background-color: var(--color-canvas);
+}
+
+.memoriesSection::before {
+  background:
+    radial-gradient(circle at 16% 18%, rgba(255, 253, 249, 0.9), transparent 50%),
+    radial-gradient(circle at 86% 48%, rgba(206, 114, 134, 0.38), transparent 56%),
+    radial-gradient(circle at 26% 86%, rgba(122, 16, 34, 0.18), transparent 52%);
+  animation: silkDriftA 12s ease-in-out infinite;
+}
+
+.memoriesSection::after {
+  background: linear-gradient(
+    108deg,
+    transparent 28%,
+    rgba(255, 253, 249, 0.42) 49%,
+    rgba(158, 49, 68, 0.12) 56%,
+    transparent 74%
+  );
+  animation: ribbonSweep 14s ease-in-out infinite;
+}
+
+.memoriesSection .parallaxOrb {
+  background:
+    radial-gradient(ellipse 56% 40% at 78% 18%, rgba(255, 253, 249, 0.52), transparent 64%),
+    radial-gradient(ellipse 56% 38% at 24% 72%, rgba(158, 49, 68, 0.15), transparent 62%);
+}
+
+.memoriesHeader {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.sectionTitle {
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  color: var(--color-ink);
+}
+
+.sectionSubtitle {
+  font-size: var(--text-base);
+  color: var(--color-ink-muted);
+  max-width: 54ch;
+}
+
+.memoriesGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-7) var(--space-6);
+  align-items: center;
+}
+
+.standardSpan {
+  grid-column: span 1;
+}
+
+.spreadSpan {
+  grid-column: 1 / -1;
+}
+
+/* 4. VIDEOS — Deep Burgundy Screening Room with luminous velvet projector light */
+.videosSection {
+  padding-block: var(--space-8);
+  background-color: var(--color-cinema);
+}
+
+.videosSection::before {
+  background:
+    radial-gradient(circle at 22% 28%, rgba(188, 52, 78, 0.52), transparent 52%),
+    radial-gradient(circle at 82% 72%, rgba(122, 16, 34, 0.62), transparent 56%),
+    radial-gradient(circle at 52% 48%, rgba(244, 212, 219, 0.14), transparent 46%);
+  animation: cinemaPulse 9.5s ease-in-out infinite;
+}
+
+.videosSection::after {
+  background: linear-gradient(
+    118deg,
+    transparent 24%,
+    rgba(244, 212, 219, 0.16) 49%,
+    rgba(190, 62, 86, 0.2) 55%,
+    transparent 74%
+  );
+  animation: ribbonSweep 11s ease-in-out infinite;
+}
+
+.videosSection .parallaxOrb {
+  background:
+    radial-gradient(ellipse 64% 42% at 68% 30%, rgba(208, 72, 96, 0.24), transparent 64%),
+    radial-gradient(ellipse 52% 38% at 24% 80%, rgba(255, 224, 230, 0.12), transparent 62%);
+}
+
+.videosInner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.videosTitle {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: var(--text-2xl);
+  color: #fffdf9;
+  text-align: center;
+  line-height: 1.15;
+}
+
+.videoGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6);
+  max-width: 960px;
+  width: 100%;
+  margin-inline: auto;
+}
+
+/* 5. TETO — Warm Cream & Rose swirling corner */
+.tetoSection {
+  padding-block: var(--space-9);
+  background-color: var(--color-cream);
+}
+
+.tetoSection::before {
+  background:
+    radial-gradient(circle at 18% 24%, rgba(226, 148, 164, 0.42), transparent 54%),
+    radial-gradient(circle at 84% 72%, rgba(122, 16, 34, 0.16), transparent 52%),
+    radial-gradient(circle at 54% 16%, rgba(255, 253, 249, 0.9), transparent 50%);
+  animation: silkDriftB 11.5s ease-in-out infinite;
+}
+
+.tetoSection::after {
+  background: linear-gradient(
+    122deg,
+    transparent 26%,
+    rgba(255, 253, 249, 0.42) 48%,
+    rgba(198, 100, 122, 0.16) 56%,
+    transparent 74%
+  );
+  animation: ribbonSweep 14s ease-in-out infinite;
+}
+
+.tetoSection .parallaxOrb {
+  background:
+    radial-gradient(ellipse 58% 36% at 80% 24%, rgba(122, 16, 34, 0.11), transparent 62%),
+    radial-gradient(ellipse 54% 40% at 22% 80%, rgba(235, 178, 190, 0.36), transparent 64%);
+}
+
+.tetoInner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.tetoHeader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-2);
+}
+
+.tetoTitle {
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  color: var(--color-ink);
+  line-height: 1.08;
+}
+
+.tetoSubtitle {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: var(--text-lg);
+  color: var(--color-crimson);
+}
+
+.tetoGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-5);
+}
+
+/* 6. A LETTER FOR YOU — Soft blush candlelight glow */
+.letterSection {
+  padding-block: var(--space-9);
+  background-color: var(--color-canvas);
+}
+
+.letterSection::before {
+  background:
+    radial-gradient(circle at 50% 38%, rgba(255, 253, 249, 0.92), transparent 54%),
+    radial-gradient(circle at 18% 76%, rgba(122, 16, 34, 0.2), transparent 56%),
+    radial-gradient(circle at 86% 24%, rgba(218, 134, 152, 0.42), transparent 52%);
+  animation: silkDriftA 12s ease-in-out infinite;
+}
+
+.letterSection::after {
+  background: linear-gradient(
+    112deg,
+    transparent 26%,
+    rgba(255, 253, 249, 0.45) 50%,
+    rgba(122, 16, 34, 0.1) 58%,
+    transparent 76%
+  );
+  animation: ribbonSweep 15s ease-in-out infinite;
+}
+
+.letterSection .parallaxOrb {
+  background:
+    radial-gradient(ellipse 62% 42% at 50% 60%, rgba(198, 100, 122, 0.18), transparent 64%);
+}
+
+.letterHead {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+  text-align: center;
+}
+
+.letterTitle {
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  color: var(--color-ink);
+}
+
+.letterActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-5);
+}
+
+/* Footer */
+.footer {
+  background-color: var(--color-cream);
+  border-top: 1px solid var(--color-rule);
+  padding-block: var(--space-5);
+}
+
+.footerInner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.footerBrand {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.35rem;
+  color: var(--color-crimson);
+}
+
+.footerNote {
+  font-size: var(--text-xs);
+  color: var(--color-ink-muted);
+}
+
+.footerTopBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-crimson);
+}
+
+@media (min-width: 720px) {
+  .memoriesGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .videoGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .tetoGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 880px) {
+  .coverInner {
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: var(--space-8);
+  }
+
+  .coverVisual {
+    justify-self: end;
+  }
+
+  .storyLayout {
+    grid-template-columns: 200px 1fr;
+    gap: var(--space-7);
+  }
+
+  .storyHeading {
+    position: sticky;
+    top: calc(var(--header-height) + var(--space-6));
+  }
+
+  .textBlocks {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-8);
+  }
+
+  .alignRight {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: start;
+  }
+
+  .alignLeft {
+    grid-column: 1;
+    grid-row: 2;
+    justify-self: start;
+  }
+}
+
+@media (min-width: 1080px) {
+  .memoriesGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .tetoGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animatedBand::before,
+  .animatedBand::after {
+    animation: none !important;
+  }
+
+  .parallaxOrb {
+    transform: none !important;
+  }
+}
+
+@media print {
+  .animatedBand::before,
+  .animatedBand::after,
+  .parallaxOrb {
+    display: none !important;
+  }
+
+  .letterSection {
+    padding: 0;
+    background: #ffffff;
+  }
+}

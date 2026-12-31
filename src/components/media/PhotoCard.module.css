@@ -1,0 +1,195 @@
+.trigger {
+  display: block;
+  width: 100%;
+  text-align: left;
+}
+
+.card {
+  position: relative;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  transition: transform var(--duration-base) var(--ease-editorial);
+}
+
+.imageWrap {
+  overflow: hidden;
+}
+
+.trigger:hover .media img {
+  transform: scale(1.022);
+}
+
+/* Editorial print mat */
+.editorial {
+  background-color: var(--color-paper);
+  padding: var(--space-3);
+  border: 1px solid var(--color-rule);
+  box-shadow: var(--shadow-photo);
+}
+
+/* Scrapbook polaroid card with subtle paper tape */
+.polaroid {
+  background-color: var(--color-paper);
+  padding: var(--space-3) var(--space-3) var(--space-5);
+  border: 1px solid var(--color-rule);
+  box-shadow: var(--shadow-paper);
+}
+
+.trigger:hover .polaroid {
+  transform: rotate(0deg) translateY(-3px) !important;
+}
+
+.tape {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-1.5deg);
+  width: 72px;
+  height: 22px;
+  background-color: rgba(244, 229, 232, 0.78);
+  border-left: 1px solid rgba(200, 156, 164, 0.45);
+  border-right: 1px solid rgba(200, 156, 164, 0.45);
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Analog film strip frame */
+.film {
+  background-color: #241015;
+  color: #f4e5e8;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid #441c25;
+  box-shadow: var(--shadow-paper);
+  gap: 0.55rem;
+}
+
+.filmRail {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.sprockets {
+  flex: 1;
+  height: 6px;
+  background-image: repeating-linear-gradient(
+    to right,
+    rgba(244, 229, 232, 0.24) 0 8px,
+    transparent 8px 18px
+  );
+}
+
+.filmCode {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(244, 229, 232, 0.7);
+  white-space: nowrap;
+}
+
+.film .title {
+  color: #fffdf9;
+}
+
+.film .caption {
+  color: rgba(244, 229, 232, 0.76);
+}
+
+.film .dateStamp {
+  color: #ebb7c1;
+  border-color: rgba(235, 183, 193, 0.35);
+}
+
+.film .location {
+  color: rgba(244, 229, 232, 0.62);
+}
+
+/* Wide editorial spread */
+.spread {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-5);
+  align-items: center;
+  background-color: var(--color-paper);
+  border: 1px solid var(--color-rule);
+  padding: var(--space-4);
+  box-shadow: var(--shadow-photo);
+}
+
+/* Preserved screenshot slip */
+.screenshot {
+  background-color: var(--color-cream);
+  padding: var(--space-3);
+  border: 1px solid var(--color-rule-strong);
+  border-top: 3px solid var(--color-crimson);
+  box-shadow: var(--shadow-photo);
+}
+
+.captionBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  line-height: 1.22;
+  color: var(--color-ink);
+}
+
+.handwritten {
+  font-family: var(--font-script);
+  font-size: 1.48rem;
+  line-height: 1.15;
+  color: var(--color-crimson);
+  text-align: center;
+  padding-top: 0.2rem;
+}
+
+.caption {
+  font-size: var(--text-sm);
+  color: var(--color-ink-muted);
+  line-height: 1.55;
+}
+
+.metaRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: 0.2rem;
+}
+
+.polaroid .metaRow {
+  justify-content: center;
+}
+
+.dateStamp {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.64rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-crimson);
+  border: 1px solid var(--color-rule);
+  padding: 0.16rem 0.45rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.location {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  color: var(--color-ink-faint);
+}
+
+@media (min-width: 820px) {
+  .spread {
+    grid-template-columns: 1fr;
+    gap: var(--space-5);
+    padding: var(--space-4);
+  }
+}

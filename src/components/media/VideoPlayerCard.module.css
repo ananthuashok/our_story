@@ -1,0 +1,111 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  background-color: var(--color-cinema-surface);
+  border: 1px solid rgba(244, 229, 232, 0.16);
+  padding: var(--space-3);
+}
+
+.playerWrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background-color: #16070b;
+  overflow: hidden;
+}
+
+.video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  background-color: #16070b;
+}
+
+.fallback {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-5);
+  text-align: center;
+  border: 1px dashed rgba(244, 229, 232, 0.3);
+  color: rgba(255, 253, 249, 0.85);
+}
+
+.icon {
+  color: #e4a3b0;
+  opacity: 0.9;
+}
+
+.fallbackTitle {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.25rem;
+}
+
+.fallbackPath {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.74rem;
+  color: rgba(244, 229, 232, 0.72);
+  word-break: break-word;
+}
+
+.posterHint {
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  color: rgba(244, 229, 232, 0.5);
+}
+
+.meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0 var(--space-2) var(--space-2);
+}
+
+.topRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  color: #fffdf9;
+}
+
+.stamps {
+  display: inline-flex;
+  gap: var(--space-2);
+}
+
+.stamp {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.64rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #f0c2cb;
+  border: 1px solid rgba(240, 194, 203, 0.3);
+  padding: 0.15rem 0.45rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.caption {
+  font-size: var(--text-sm);
+  color: rgba(244, 229, 232, 0.78);
+  line-height: 1.55;
+}
+
+.location {
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  color: rgba(244, 229, 232, 0.52);
+}
